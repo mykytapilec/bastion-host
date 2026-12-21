@@ -1,0 +1,28 @@
+# SSH private keys
+*.pem
+*.key
+id_rsa
+id_ed25519
+id_ecdsa
+
+# SSH configuration with local credentials
+.ssh/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+*.swp
+*.bak
