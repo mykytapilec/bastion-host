@@ -1,86 +1,125 @@
 # Bastion Host
 
-A local bastion host lab demonstrating secure SSH access to private infrastructure.
+A local infrastructure security project demonstrating how to securely access a private Linux server through a Bastion Host using SSH ProxyJump.
 
 ## Project Overview
 
-This project implements a bastion host architecture using two Ubuntu Server virtual machines running locally in UTM.
+The goal of this project is to build a secure network architecture in which a private server cannot be accessed directly from the local machine. All SSH connections to the private server must pass through a Bastion Host.
 
-The bastion host acts as a controlled entry point to a private server. Direct SSH access to the private server from the host machine is not part of the intended architecture.
+The project is implemented locally using virtual machines. No cloud services or paid infrastructure are required.
 
 ## Architecture
 
-The lab consists of two virtual machines:
+The environment consists of two Ubuntu Server virtual machines:
 
-- **Bastion Host** — the SSH gateway with access to the host network and the private network.
-- **Private Server** — an internal server accessible through the bastion host.
+- **Bastion Host** — the entry point to the private network.
+- **Private Server** — an internal server accessible only through the Bastion Host.
 
-### Network Topology
+### Network Design
+
+- The Bastion Host has two network interfaces:
+  - Shared Network interface for access from the host machine.
+  - Host-only interface for communication with the Private Server.
+- The Private Server has only a Host-only network interface.
+- The Private Server does not have direct access from the host machine.
+- SSH access to the Private Server is restricted to the Bastion Host.
+
+### Connection Flow
 
 ```text
-                    macOS Host
-                        |
-                        |
-                 UTM Shared Network
-                        |
-                        |
-                 +--------------+
-                 | Bastion Host |
-                 +--------------+
-                        |
-                        |
-                 UTM Host-Only Network
-                        |
-                        |
-                +---------------+
-                | Private Server|
-                +---------------+
+Local Machine
+     |
+     | SSH
+     v
+Bastion Host
+     |
+     | SSH
+     v
+Private Server
 ```
+
+The local machine uses SSH ProxyJump to connect to the Private Server through the Bastion Host.
 
 ## Technology Stack
 
-- UTM
 - Ubuntu Server 24.04 LTS (ARM64)
+- UTM
 - OpenSSH
-- UFW
-- Linux networking
 - SSH ProxyJump
+- SSH key-based authentication
+- UFW firewall
+- Netplan
+- Git and GitHub
 
-## Project Goals
+## Implementation Progress
 
-- Set up two isolated Linux virtual machines.
-- Configure SSH access on both servers.
-- Configure the bastion host as the gateway to the private network.
-- Restrict direct access to the private server.
-- Configure SSH ProxyJump for secure access through the bastion host.
-- Apply basic firewall rules.
-- Document the configuration and verification procedures.
+### 1. Project Initialization
 
-## Implementation Status
+- [x] Create the Git repository.
+- [x] Configure the `main` and `dev` branches.
+- [x] Initialize the project documentation.
+- [x] Add `.gitignore`.
+
+### 2. Virtual Machine Setup
 
 - [x] Create the Bastion Host virtual machine.
 - [x] Install Ubuntu Server on the Bastion Host.
-- [x] Install and enable OpenSSH on the Bastion Host.
-- [x] Configure the Bastion Host network interfaces.
-- [x] Enable UFW with default incoming traffic restrictions.
 - [x] Create the Private Server virtual machine.
 - [x] Install Ubuntu Server on the Private Server.
-- [ ] Configure and verify SSH access to the Private Server.
-- [ ] Restrict Private Server SSH access to the Bastion Host.
-- [ ] Configure SSH ProxyJump.
-- [ ] Verify end-to-end connectivity.
-- [ ] Document final security configuration.
+- [x] Configure the virtual network interfaces.
+- [x] Verify network connectivity between the servers.
 
-## Security Considerations
+### 3. Bastion Host Configuration
 
-- Private SSH keys must never be committed to this repository.
-- The Private Server must not be directly exposed to external networks.
-- SSH access must be restricted according to the lab network architecture.
-- Firewall rules must follow the principle of least privilege.
-- No production credentials or sensitive infrastructure details should be stored in this repository.
+- [x] Install and enable OpenSSH Server.
+- [x] Configure UFW firewall.
+- [x] Allow SSH access to the Bastion Host.
+- [x] Verify SSH connectivity from the local machine.
+- [x] Configure SSH key-based authentication.
 
-## Environment
+### 4. Private Server Configuration
 
-This project uses a local virtualized environment and does not require a paid cloud provider.
+- [x] Install and enable OpenSSH Server.
+- [x] Configure UFW firewall.
+- [x] Restrict SSH access to the Bastion Host.
+- [x] Verify SSH connectivity from the Bastion Host.
 
-All infrastructure is intended for educational and testing purposes.
+### 5. SSH ProxyJump Configuration
+
+- [x] Configure SSH client aliases on the local machine.
+- [x] Configure ProxyJump for the Private Server.
+- [x] Configure SSH key-based authentication for the Private Server.
+- [x] Verify passwordless SSH access through the Bastion Host.
+- [ ] Disable password-based SSH authentication.
+- [ ] Verify that direct SSH access to the Private Server is unavailable.
+
+### 6. Documentation and Security Review
+
+- [ ] Document the final network configuration.
+- [ ] Review SSH server security settings.
+- [ ] Review firewall rules.
+- [ ] Document connection and verification procedures.
+
+## Security Requirements
+
+- The Private Server must not be directly accessible from the local machine.
+- SSH access to the Private Server must be allowed only from the Bastion Host.
+- SSH connections must use key-based authentication.
+- Incoming traffic must be denied by default.
+- Only explicitly required network traffic should be allowed.
+
+## Local Environment
+
+The project runs entirely on a local machine using UTM virtual machines.
+
+No cloud infrastructure, paid services, or publicly exposed servers are required.
+
+## Repository Workflow
+
+The project follows a feature-branch Git workflow:
+
+- `main` — stable project version.
+- `dev` — development branch.
+- `feature/*` — individual implementation tasks.
+
+Feature branches are created from `dev` and merged back into `dev` through Pull Requests.
