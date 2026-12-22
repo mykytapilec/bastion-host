@@ -76,6 +76,8 @@ The local machine uses SSH ProxyJump to connect to the Private Server through th
 - [x] Allow SSH access to the Bastion Host.
 - [x] Verify SSH connectivity from the local machine.
 - [x] Configure SSH key-based authentication.
+- [x] Disable password-based SSH authentication.
+- [x] Verify passwordless SSH access.
 
 ### 4. Private Server Configuration
 
@@ -83,6 +85,9 @@ The local machine uses SSH ProxyJump to connect to the Private Server through th
 - [x] Configure UFW firewall.
 - [x] Restrict SSH access to the Bastion Host.
 - [x] Verify SSH connectivity from the Bastion Host.
+- [x] Configure SSH key-based authentication.
+- [x] Disable password-based SSH authentication.
+- [x] Verify passwordless SSH access.
 
 ### 5. SSH ProxyJump Configuration
 
@@ -90,7 +95,8 @@ The local machine uses SSH ProxyJump to connect to the Private Server through th
 - [x] Configure ProxyJump for the Private Server.
 - [x] Configure SSH key-based authentication for the Private Server.
 - [x] Verify passwordless SSH access through the Bastion Host.
-- [ ] Disable password-based SSH authentication.
+- [x] Disable password-based SSH authentication on both servers.
+- [x] Verify passwordless SSH access to both servers after disabling password authentication.
 - [ ] Verify that direct SSH access to the Private Server is unavailable.
 
 ### 6. Documentation and Security Review
@@ -105,6 +111,7 @@ The local machine uses SSH ProxyJump to connect to the Private Server through th
 - The Private Server must not be directly accessible from the local machine.
 - SSH access to the Private Server must be allowed only from the Bastion Host.
 - SSH connections must use key-based authentication.
+- Password-based SSH authentication must be disabled on both servers.
 - Incoming traffic must be denied by default.
 - Only explicitly required network traffic should be allowed.
 
