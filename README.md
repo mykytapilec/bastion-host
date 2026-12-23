@@ -97,7 +97,8 @@ The local machine uses SSH ProxyJump to connect to the Private Server through th
 - [x] Verify passwordless SSH access through the Bastion Host.
 - [x] Disable password-based SSH authentication on both servers.
 - [x] Verify passwordless SSH access to both servers after disabling password authentication.
-- [ ] Verify that direct SSH access to the Private Server is unavailable.
+- [x] Verify that direct SSH access to the Private Server is unavailable.
+- [x] Verify that SSH access to the Private Server is allowed only from the Bastion Host.
 
 ### 6. Documentation and Security Review
 
